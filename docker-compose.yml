@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  ai-news-mailer:
+    build: .
+    container_name: ai_news_mailer_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    # The container will run the CMD specified in the Dockerfile
+    # which starts the main.py scheduler.
